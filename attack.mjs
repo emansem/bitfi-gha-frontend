@@ -37,11 +37,17 @@ function pickHost(reqIdx) {
 function makeTarget(reqIdx) {
   const host = pickHost(reqIdx);
   const r = Math.random();
-  if (r < 0.24) {
+  if (r < 0.22) {
     return { kind: 'signup_miss', url: `${host}/signup/__s_${hex()}` };
   }
-  if (r < 0.34) {
+  if (r < 0.26) {
+    return { kind: 'signup_slash_miss', url: `${host}/signup/?cb=${hex()}` };
+  }
+  if (r < 0.32) {
     return { kind: 'login_miss', url: `${host}/login/__s_${hex()}` };
+  }
+  if (r < 0.35) {
+    return { kind: 'login_slash_miss', url: `${host}/login/?cb=${hex()}` };
   }
   if (r < 0.54) {
     return { kind: 'spa_miss', url: `${host}/__dos_${hex()}` };
