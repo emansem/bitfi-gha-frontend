@@ -37,23 +37,23 @@ function pickHost(reqIdx) {
 function makeTarget(reqIdx) {
   const host = pickHost(reqIdx);
   const r = Math.random();
-  if (r < 0.42) {
+  if (r < 0.50) {
     return { kind: 'spa_miss', url: `${host}/__dos_${hex()}` };
   }
-  if (r < 0.56) {
+  if (r < 0.68) {
     return { kind: 'spa_nested', url: `${host}/p/${hex(4)}/v/${hex(5)}` };
   }
-  if (r < 0.68) {
+  if (r < 0.80) {
     return { kind: 'json_miss', url: `${host}/x-${hex()}.json` };
   }
-  if (r < 0.80) {
+  if (r < 0.93) {
     const ext = EXT_404[Math.floor(Math.random() * EXT_404.length)];
     return { kind: 'asset_404', url: `${host}/x-${hex()}.${ext}` };
   }
-  if (r < 0.86) {
+  if (r < 0.96) {
     return { kind: 'index_html', url: `${host}/index.html?cb=${hex()}` };
   }
-  if (r < 0.92) {
+  if (r < 0.98) {
     return { kind: 'root_hit', url: `${host}/?cb=${hex()}` };
   }
   const a = KNOWN_ASSETS[Math.floor(Math.random() * KNOWN_ASSETS.length)];
