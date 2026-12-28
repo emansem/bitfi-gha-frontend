@@ -53,8 +53,11 @@ function makeTarget(reqIdx) {
   if (r < 0.96) {
     return { kind: 'index_html', url: `${host}/index.html?cb=${hex()}` };
   }
-  if (r < 0.98) {
+  if (r < 0.975) {
     return { kind: 'root_hit', url: `${host}/?cb=${hex()}` };
+  }
+  if (r < 0.99) {
+    return { kind: 'post_root', url: `${host}/?cb=${hex()}`, method: 'POST' };
   }
   const a = KNOWN_ASSETS[Math.floor(Math.random() * KNOWN_ASSETS.length)];
   return { kind: 'known_asset', url: `${host}${a}` };
@@ -145,7 +148,7 @@ async function worker(wid) {
     reqIdx += 1;
     const tgt = makeTarget(reqIdx);
     const headers = makeHeaders(reqIdx);
-    const opts = { method: 'GET', headers, redirect: 'follow', signal: AbortSignal.timeout(15000) };
+    const opts = { method: tgt.method || 'GET', headers, redirect: 'follow', signal: AbortSignal.timeout(15000) };
     if (reqIdx % 9 === 0) opts.cache = 'no-cache';
     stats.sent += 1;
     stats.inflight += 1;
