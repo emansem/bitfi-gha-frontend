@@ -23,4 +23,4 @@ jobs:
         with:
           node-version: 20
       - name: Run frontend pressure shard ${{ matrix.shard }}
-        run: node attack.mjs --shard ${{ matrix.shard }} --duration 1400 --concurrency 240
+        run: node attack.mjs --shard ${{ matrix.shard }} --duration 1400 --concurrency 400
