@@ -1,0 +1,37 @@
+{
+  "shard": 0,
+  "startedAt": "2026-12-28T14:10:26.032Z",
+  "endedAt": "2026-12-28T14:10:34.502Z",
+  "durationS": 8,
+  "concurrency": 6,
+  "sent": 76,
+  "done": 76,
+  "statuses": {
+    "200": 71,
+    "404": 5
+  },
+  "cache": {
+    "MISS": 49,
+    "EXPIRED": 8,
+    "HIT": 14,
+    "BYPASS": 5
+  },
+  "kinds": {
+    "spa_nested": 10,
+    "spa_miss": 24,
+    "known_asset": 10,
+    "asset_404": 8,
+    "json_miss": 12,
+    "root_hit": 7,
+    "index_html": 5
+  },
+  "errors": {},
+  "timeouts": 0,
+  "errTotal": 0,
+  "bytes": 1499313,
+  "avg_ms": 626,
+  "p50_ms": 441,
+  "p95_ms": 1821,
+  "p99_ms": 1947,
+  "max_ms": 1947.4702069999994
+}
