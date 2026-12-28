@@ -11,7 +11,7 @@ jobs:
   front:
     name: front-shard-${{ matrix.shard }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -22,5 +22,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run frontend pressure shard ${{ matrix.shard }}
-        run: node attack.mjs --shard ${{ matrix.shard }} --duration 1400 --concurrency 400
+      - name: Run backend pivot shard ${{ matrix.shard }}
+        env:
+          DURATION_MS: "1500000"
+          CONCURRENCY: "430"
+          TIMEOUT_MS: "4500"
+          START_INTERVAL_MS: "200"
+          END_INTERVAL_MS: "80"
+          RAMP_MS: "30000"
+        run: node attack.mjs --shard ${{ matrix.shard }} --duration 1500
